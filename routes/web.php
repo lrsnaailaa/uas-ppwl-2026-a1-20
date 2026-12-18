@@ -57,7 +57,7 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::delete('photos/{photo}', [Admin\CarController::class, 'destroyPhoto'])->name('photos.destroy');
     Route::resource('cars', Admin\CarController::class)->except('show');
 
-    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');  
+    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');  
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
